@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AI Health Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ChartJS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Face API -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+  <!-- JS -->
+  <script defer src="app.js"></script>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <h2>AI Health Monitor</h2>
+
+      <ul>
+
+        <li class="menu active" data-page="dashboard">
+          Dashboard
+        </li>
+
+        <li class="menu" data-page="analytics">
+          Analytics
+        </li>
+
+        <li class="menu" data-page="reports">
+          Reports
+        </li>
+
+        <li class="menu" data-page="settings">
+          Settings
+        </li>
+
+      </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+      <!-- NAVBAR -->
+
+      <nav class="navbar">
+
+        <h1 id="pageTitle">
+          Dashboard
+        </h1>
+
+        <div class="nav-right">
+
+          <div id="clock"></div>
+
+          <button id="themeBtn">
+            🌙
+          </button>
+
+        </div>
+
+      </nav>
+
+      <!-- DASHBOARD -->
+
+      <section id="dashboardPage" class="page">
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+          <div class="card">
+            <h3>Heart Rate</h3>
+            <p id="heartRate">72 BPM</p>
+          </div>
+
+          <div class="card">
+            <h3>SpO2 Level</h3>
+            <p id="spo2">98%</p>
+          </div>
+
+          <div class="card">
+            <h3>Body Temp</h3>
+            <p id="temperature">36.5°C</p>
+          </div>
+
+          <div class="card">
+            <h3>Emotion</h3>
+            <p id="emotion">Neutral</p>
+          </div>
+
+          <div class="card">
+            <h3>Status</h3>
+            <p id="status">Stable</p>
+          </div>
+
+        </div>
+
+        <!-- VIDEO -->
+
+        <div class="video-box">
+
+          <video id="video" autoplay muted></video>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="charts">
+
+          <div class="chart-card">
+            <h3>Heart Rate Analytics</h3>
+            <canvas id="heartChart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h3>SpO2 Analytics</h3>
+            <canvas id="spo2Chart"></canvas>
+          </div>
+
+        </div>
+
+        <!-- ALERT -->
+
+        <div class="alert-box" id="alertBox">
+          Patient condition normal.
+        </div>
+
+      </section>
+
+      <!-- ANALYTICS -->
+
+      <section id="analyticsPage" class="page hidden">
+
+        <div class="chart-card">
+
+          <h2>Weekly Analytics</h2>
+
+          <canvas id="analyticsChart"></canvas>
+
+        </div>
+
+      </section>
+
+      <!-- REPORTS -->
+
+      <section id="reportsPage" class="page hidden">
+
+        <div class="report-card">
+
+          <h2>Patient Reports</h2>
+
+          <p>Report #001 - Stable</p>
+
+          <button>Download</button>
+
+        </div>
+
+      </section>
+
+      <!-- SETTINGS -->
+
+      <section id="settingsPage" class="page hidden">
+
+        <div class="settings-card">
+
+          <h2>Theme Settings</h2>
+
+          <button id="lightMode">
+            Light Mode
+          </button>
+
+          <button id="darkMode">
+            Dark Mode
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer>
+        Built by Pradeep • AI Health Dashboard
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>
